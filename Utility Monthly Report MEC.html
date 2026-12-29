@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #8a5a00 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Utility Monthly Report</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --text: #1a1a2e; --text2: #4a5568;
+  --muted: #8993a4; --border: #e2e8f0; --border-light: #edf2f7;
+  --primary: #2563eb; --primary-light: #dbeafe; --primary-dark: #1d4ed8;
+  --yellow: #fffbeb; --yellow-border: #fbbf24; --yellow-focus: #f59e0b;
+  --blue: #eff6ff; --blue-border: #93c5fd; --blue-text: #1e40af;
+  --green: #f0fdf4; --green-border: #86efac; --green-text: #166534;
+  --grey: #f1f5f9; --grey-border: #cbd5e1; --grey-text: #94a3b8;
+  --red: #fef2f2; --red-text: #dc2626;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Consolas, monospace;
+  --radius: 16px; --radius-sm: 12px; --radius-xs: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); padding: 0; line-height: 1.6; min-height: 100vh; padding-bottom: 80px; }
+
+.header { background: linear-gradient(135deg, #1e40af, #2563eb); color: #fff; padding: 24px 20px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(37,99,235,0.25); }
+.header h1 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.header h1 i { font-size: 22px; }
+.header .subtitle { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+.header .meta-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.header .meta-chip { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; backdrop-filter: blur(4px); }
+.save-info { font-size: 11px; opacity: 0.7; margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.save-info i { font-size: 10px; }
+.save-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.save-dot.saved { background: #4ade80; }
+.save-dot.unsaved { background: #fbbf24; }
+
+.fab-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; gap: 10px; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); }
+.fab-bar .btn { flex: 1; padding: 14px 8px; border-radius: var(--radius-xs); border: none; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font); transition: all 0.15s; }
+.fab-bar .btn-primary { background: var(--primary); color: #fff; }
+.fab-bar .btn-primary:active { background: var(--primary-dark); transform: scale(0.97); }
+.fab-bar .btn-save { background: #16a34a; color: #fff; }
+.fab-bar .btn-save:active { background: #15803d; transform: scale(0.97); }
+.fab-bar .btn-outline { background: var(--surface); color: var(--primary); border: 2px solid var(--primary); }
+.fab-bar .btn-outline:active { background: var(--primary-light); }
+.fab-bar .btn-danger { background: var(--surface); color: var(--red-text); border: 2px solid #fca5a5; }
+
+.section { margin: 12px; background: var(--surface); border-radius: var(--radius); box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden; }
+.section-header { padding: 16px 20px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; -webkit-user-select: none; border-bottom: 2px solid transparent; transition: background 0.15s; }
+.section-header:active { opacity: 0.85; }
+.section-header .chevron { font-size: 14px; transition: transform 0.25s ease; color: inherit; opacity: 0.6; margin-left: auto; }
+.section-header.collapsed .chevron { transform: rotate(-90deg); }
+.section-header .sec-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.section-body { padding: 8px 0 12px; }
+.section-body.hidden { display: none; }
+
+.sh-general { background: #eef2ff; color: #3730a3; border-bottom-color: #a5b4fc; }
+.sh-general .sec-icon { background: #c7d2fe; color: #4338ca; }
+.sh-dg { background: #fef2f2; color: #991b1b; border-bottom-color: #fca5a5; }
+.sh-dg .sec-icon { background: #fecaca; color: #dc2626; }
+.sh-diesel { background: #fff7ed; color: #9a3412; border-bottom-color: #fdba74; }
+.sh-diesel .sec-icon { background: #fed7aa; color: #ea580c; }
+.sh-dgcap { background: #faf5ff; color: #6b21a8; border-bottom-color: #d8b4fe; }
+.sh-dgcap .sec-icon { background: #e9d5ff; color: #7c3aed; }
+.sh-solar { background: #f0fdfa; color: #115e59; border-bottom-color: #5eead4; }
+.sh-solar .sec-icon { background: #99f6e4; color: #0d9488; }
+.sh-elec { background: #ecfeff; color: #155e75; border-bottom-color: #67e8f9; }
+.sh-elec .sec-icon { background: #a5f3fc; color: #0891b2; }
+.sh-param { background: #eef2ff; color: #3730a3; border-bottom-color: #a5b4fc; }
+.sh-param .sec-icon { background: #c7d2fe; color: #4338ca; }
+.sh-water { background: #eff6ff; color: #1e40af; border-bottom-color: #93c5fd; }
+.sh-water .sec-icon { background: #bfdbfe; color: #2563eb; }
+.sh-hc { background: #f0fdf4; color: #166534; border-bottom-color: #86efac; }
+.sh-hc .sec-icon { background: #bbf7d0; color: #16a34a; }
+.sh-bldg { background: #fef2f2; color: #991b1b; border-bottom-color: #fca5a5; }
+.sh-bldg .sec-icon { background: #fecaca; color: #dc2626; }
+.sh-drink { background: #eff6ff; color: #1e40af; border-bottom-color: #93c5fd; }
+.sh-drink .sec-icon { background: #bfdbfe; color: #2563eb; }
+
+.field-row { padding: 10px 20px; }
+.field-row + .field-row { border-top: 1px solid var(--border-light); }
+.field-label { font-size: 14px; font-weight: 500; color: var(--text2); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.field-label .field-num { background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 700; font-family: var(--font-mono); padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
+.field-hint { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* MEC month info banner */
+.mec-info { margin: 0 20px 8px; padding: 10px 14px; background: #eff6ff; border-radius: var(--radius-xs); border: 1px solid #bfdbfe; font-size: 13px; color: #1e40af; display: flex; align-items: center; gap: 8px; }
+.mec-info i { font-size: 14px; flex-shrink: 0; }
+
+input.fi {
+  width: 100%; padding: 14px 16px; border: 2px solid var(--yellow-border);
+  border-radius: var(--radius-xs); background: var(--yellow); color: var(--text);
+  font-family: var(--font-mono); font-size: 17px; font-weight: 600;
+  text-align: right; -webkit-appearance: none; appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input.fi:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.15); background: #fff; }
+input.fi::placeholder { color: var(--grey-text); font-weight: 400; }
+
+select.fs {
+  width: 100%; padding: 14px 16px; border: 2px solid var(--yellow-border);
+  border-radius: var(--radius-xs); background: var(--yellow); color: var(--text);
+  font-family: var(--font); font-size: 16px; font-weight: 600;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath d='M8 11.5l-5-5h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+  transition: border-color 0.15s;
+}
+select.fs:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.15); }
+
+.ac { background: var(--blue); color: var(--blue-text); font-weight: 700; font-family: var(--font-mono); font-size: 17px; text-align: right; padding: 14px 16px; border-radius: var(--radius-xs); border: 2px solid var(--blue-border); }
+.tc { background: var(--green); color: var(--green-text); font-weight: 800; font-family: var(--font-mono); font-size: 18px; text-align: right; padding: 14px 16px; border-radius: var(--radius-xs); border: 2px solid var(--green-border); }
+.gc { background: var(--grey); color: var(--grey-text); font-family: var(--font-mono); font-size: 17px; font-weight: 600; text-align: right; padding: 14px 16px; border-radius: var(--radius-xs); border: 2px solid var(--grey-border); }
+input.fi.disabled { background: var(--grey); color: var(--grey-text); border-color: var(--grey-border); pointer-events: none; }
+
+.sub-label { padding: 14px 20px 6px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.sub-label::before { content: ''; flex: 0 0 20px; height: 2px; border-radius: 1px; background: var(--border); }
+
+.kpi-row { background: #fafbfc; }
+.kpi-row .field-label { font-style: italic; font-size: 13px; }
+
+.legend { margin: 12px; padding: 16px 20px; background: var(--surface); border-radius: var(--radius); box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text2); }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 28px; height: 20px; border-radius: 5px; border: 2px solid; }
+
+.toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #1e293b; color: #fff; padding: 12px 24px; border-radius: var(--radius-xs); font-size: 14px; font-weight: 600; z-index: 1000; opacity: 0; transition: all 0.3s ease; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (min-width: 768px) {
+  .section { margin: 16px auto; max-width: 720px; }
+  .header { padding: 28px calc(50% - 344px); }
+  .legend { max-width: 720px; margin: 16px auto; }
+  .fab-bar { max-width: 720px; left: 50%; transform: translateX(-50%); border-radius: var(--radius) var(--radius) 0 0; }
+  .field-row { padding: 10px 24px; }
+  .field-row .field-grid { display: grid; grid-template-columns: 1fr 200px; gap: 10px; align-items: center; }
+  .field-row .field-grid .field-label { margin-bottom: 0; }
+  .field-hint { grid-column: 1 / -1; }
+  .mec-info { margin: 0 24px 8px; }
+}
+input.fi.err, input.fi.missing { border-color:#dc2626 !important; background:#fef2f2 !important; }
+.ac.neg, .tc.neg { background:#fef2f2 !important; color:#dc2626 !important; border-color:#f87171 !important; }
+.ac.neg::before, .tc.neg::before { content:'⚠ '; }
+.req-star { color:#dc2626; font-weight:800; margin-left:2px; }
+.req-badge { font-size:10px; font-weight:700; background:#fee2e2; color:#b91c1c; padding:2px 8px; border-radius:10px; margin-left:4px; text-transform:uppercase; letter-spacing:.04em; }
+.ht-na-note { margin:4px 20px 8px; padding:10px 14px; background:var(--grey); border:1px dashed var(--grey-border); border-radius:8px; font-size:13px; color:var(--text2); }
+select.fs:disabled { background-color:var(--grey); color:var(--grey-text); border-color:var(--grey-border); }
+.val-panel { margin:12px; padding:14px 18px; border-radius:var(--radius); font-size:13px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+.val-panel.ok { background:#f0fdf4; color:#166534; border:2px solid #86efac; font-weight:600; }
+.val-panel.bad { background:#fef2f2; color:#991b1b; border:2px solid #fca5a5; }
+.val-panel .vp-title { font-weight:800; font-size:14px; margin-bottom:6px; }
+.val-panel .vp-sub { font-weight:700; margin:8px 0 4px; text-transform:uppercase; font-size:11px; letter-spacing:.05em; }
+.val-panel ul { padding-left:18px; }
+.val-panel li { cursor:pointer; margin:2px 0; }
+.val-panel li:hover { text-decoration:underline; }
+.fab-bar .btn.blocked { opacity:.5; }
+@media (min-width: 768px) { .val-panel { max-width:720px; margin:16px auto; } .ht-na-note { margin:4px 24px 8px; } }
+.csv-modal { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:1100; display:none; align-items:flex-end; justify-content:center; }
+.csv-modal.show { display:flex; }
+.csv-box { background:#fff; width:100%; max-width:720px; border-radius:16px 16px 0 0; padding:16px; max-height:85vh; display:flex; flex-direction:column; gap:10px; }
+.csv-head { font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; word-break:break-all; }
+.csv-x { margin-left:auto; border:none; background:#f1f5f9; border-radius:8px; width:34px; height:34px; font-size:16px; cursor:pointer; }
+.csv-msg { font-size:13px; color:#4a5568; }
+.csv-btns { display:flex; gap:8px; }
+.csv-btns button { flex:1; padding:12px 6px; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:600; font-size:13px; cursor:pointer; }
+.csv-btns button:nth-child(2) { background:#16a34a; } .csv-btns button:nth-child(3) { background:#7c3aed; }
+#csvText { width:100%; min-height:160px; flex:1; font-family:var(--font-mono); font-size:11px; border:1px solid #e2e8f0; border-radius:8px; padding:8px; }
+@media print { .fab-bar, .toast { display: none !important; } body { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1><i class="fa-solid fa-bolt"></i> Utility Monthly Report</h1>
+  <div class="subtitle">Fill yellow fields · Blue = auto-calculated · Green = totals</div>
+  <div class="meta-row">
+    <span class="meta-chip" id="metaSite">📍 FADA</span>
+    <span class="meta-chip" id="metaMonth">📅 May 2026</span>
+    <span class="meta-chip" id="metaPeriod">📆 1 May → 31 May</span>
+    <span class="meta-chip" id="metaStatus">⚠️ Checking…</span>
+    <span class="meta-chip" id="metaRegion">🏢 AMZL</span>
+  </div>
+  <div class="save-info" id="saveInfo">
+    <span class="save-dot unsaved" id="saveDot"></span>
+    <span id="saveText">No saved data</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="csv-modal" id="csvModal" onclick="if(event.target===this)closeCsvModal()">
+  <div class="csv-box">
+    <div class="csv-head"><i class="fa-solid fa-file-csv"></i> <span id="csvName">report.csv</span>
+      <button class="csv-x" onclick="closeCsvModal()"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="csv-msg" id="csvMsg"></div>
+    <div class="csv-btns">
+      <button onclick="openCSV()"><i class="fa-solid fa-download"></i> Open / Save</button>
+      <button onclick="copyCSV()"><i class="fa-solid fa-copy"></i> Copy</button>
+      <button onclick="shareCSVText()"><i class="fa-solid fa-share-nodes"></i> Share text</button>
+    </div>
+    <textarea id="csvText" readonly=""></textarea>
+  </div>
+</div>
+
+<!-- ========== GENERAL INFORMATION ========== -->
+<div class="section">
+  <div class="section-header sh-general" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-circle-info"></i></div>
+    General Information
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">1</span> Year</div>
+      <select class="fs" id="year" onchange="onPeriodChange()"><option>2024</option><option>2025</option><option selected="">2026</option><option>2027</option><option>2028</option></select>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">2</span> MEC Month</div>
+      <select class="fs" id="month" onchange="onPeriodChange()"><option>January</option><option>February</option><option>March</option><option>April</option><option selected="">May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+    </div>
+    <div class="field-hint">Readings from 1st to last day of the selected MEC month</div>
+    </div>
+    <div class="mec-info" id="mecBanner"><i class="fa-solid fa-calendar-days"></i> <span id="mecText">MEC May = readings from <b>1 May</b> to <b>31 May</b></span></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">3</span> Region</div>
+      <select class="fs" id="region" onchange="updateMeta()"><option selected="">AMZL</option><option>ATS</option><option>AMXL</option><option>Other</option></select>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">4</span> Site Code</div>
+      <select class="fs" id="site" onchange="onPeriodChange()"><option>NCT2</option><option>DLIH</option><option>NZMN</option><option selected="">FADA</option><option>DELH</option><option>NCTG</option></select>
+    </div><div class="field-hint" id="siteHint">MF defaults fill in by site · HT readings apply only to NCT2 &amp; NZMN (NZMN has 2 HT meters) · each site/month keeps its own auto-saved draft</div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">5</span> Connection of Supply</div>
+      <select class="fs" id="supplyType"><option selected="">HT</option><option>LT</option></select>
+    </div><div class="field-hint">HT = High Tension · LT = Low Tension</div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">Sanctioned Load (KVA)</div>
+      <input class="fi" id="sanctionedLoad" type="number" value="" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">6</span> Billing Meter Type</div>
+      <select class="fs" id="meterType" onchange="calcElec()"><option selected="">LT</option><option>HT</option></select>
+    </div><div class="field-hint">Total KWH / KVAH is taken from this billing meter</div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">7</span> Solar Available?</div>
+      <select class="fs" id="solarAvail" onchange="togSolar()"><option selected="">Available</option><option>Not Available</option></select>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== DG READINGS ========== -->
+<div class="section">
+  <div class="section-header sh-dg" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-gas-pump"></i></div>
+    DG Readings &amp; Run Hours
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="sub-label">DG1 — KWH Meter</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">8</span> DG1 KWH — <span class="mStart">1 May</span></div>
+      <input class="fi" id="dg1kwh_prev" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">9</span> DG1 KWH — <span class="mEnd">31 May</span></div>
+      <input class="fi" id="dg1kwh_curr" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">DG1 KWH Consumption</div>
+      <div class="ac" id="dg1kwh_c">97</div>
+    </div></div>
+
+    <div class="sub-label">DG2 — KWH Meter</div>
+    <div class="ht-na-note" id="dg2NaNote"><i class="fa-solid fa-ban"></i> DG2 applies only to NCT2, so all DG2 inputs = <b>NA</b> for this site</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">10</span> DG2 KWH — <span class="mStart">1 May</span></div>
+      <input class="fi dg2-in" id="dg2kwh_prev" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">11</span> DG2 KWH — <span class="mEnd">31 May</span></div>
+      <input class="fi dg2-in" id="dg2kwh_curr" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">DG2 KWH Consumption</div>
+      <div class="ac" id="dg2kwh_c">60</div>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>⚡ Total DG KWH</strong></div>
+      <div class="tc" id="totDGkwh">157</div>
+    </div></div>
+
+    <div class="sub-label">DG1 — Run Hours Meter</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">R1</span> DG1 Run Hrs — <span class="mStart">1 May</span></div>
+      <input class="fi" id="dg1hr_prev" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">R2</span> DG1 Run Hrs — <span class="mEnd">31 May</span></div>
+      <input class="fi" id="dg1hr_curr" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">DG1 Run Hours</div>
+      <div class="ac" id="dg1hr_c">0</div>
+    </div></div>
+
+    <div class="sub-label">DG2 — Run Hours Meter</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">R3</span> DG2 Run Hrs — <span class="mStart">1 May</span></div>
+      <input class="fi dg2-in" id="dg2hr_prev" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">R4</span> DG2 Run Hrs — <span class="mEnd">31 May</span></div>
+      <input class="fi dg2-in" id="dg2hr_curr" type="number" value="" oninput="calcDG()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">DG2 Run Hours</div>
+      <div class="ac" id="dg2hr_c">0</div>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>⏱️ Total DG Run Hours</strong></div>
+      <div class="tc" id="totDGhr">0</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== DIESEL PROCUREMENT ========== -->
+<div class="section">
+  <div class="section-header sh-diesel" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-oil-can"></i></div>
+    Diesel Procurement &amp; Consumption
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">12</span> Diesel Procured (Liters)</div>
+      <input class="fi" id="dieselProcured" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+
+    <div class="sub-label">DG1 Main Tank</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">13</span> DG1 Tank — <span class="mStart">1 May</span> (Ltr)</div>
+      <input class="fi" id="dg1t_p" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">14</span> Diesel Added to DG1 (Ltr)</div>
+      <input class="fi" id="dg1t_a" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">15</span> DG1 Tank — <span class="mEnd">31 May</span> (Ltr)</div>
+      <input class="fi" id="dg1t_c" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">DG1 Diesel Consumed</div>
+      <div class="ac" id="dg1t_cons">2</div>
+    </div></div>
+
+    <div class="sub-label">DG2 Main Tank</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">16</span> DG2 Tank — <span class="mStart">1 May</span> (Ltr)</div>
+      <input class="fi dg2-in" id="dg2t_p" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">17</span> Diesel Added to DG2 (Ltr)</div>
+      <input class="fi dg2-in" id="dg2t_a" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">18</span> DG2 Tank — <span class="mEnd">31 May</span> (Ltr)</div>
+      <input class="fi dg2-in" id="dg2t_c" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">DG2 Diesel Consumed</div>
+      <div class="ac" id="dg2t_cons">5174</div>
+    </div></div>
+
+    <div class="sub-label">Day Tank / Cannes</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">DT1</span> Day Tank — <span class="mStart">1 May</span> (Ltr)</div>
+      <input class="fi" id="dt_p" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">DT2</span> Diesel Added to Day Tank (Ltr)</div>
+      <input class="fi" id="dt_a" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">DT3</span> Day Tank — <span class="mEnd">31 May</span> (Ltr)</div>
+      <input class="fi" id="dt_c" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">Day Tank Diesel Consumed</div>
+      <div class="ac" id="dt_cons">0</div>
+    </div></div>
+
+    <div class="sub-label">Overall Summary</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>🛢️ Total Diesel Consumed at Site</strong></div>
+      <div class="tc" id="totDiesel">5176</div>
+    </div><div class="field-hint">DG1 + DG2 only (excludes Day Tank)</div></div>
+
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">19</span> Diesel Procured Cost (₹)</div>
+      <div class="ac" id="dieselCost">0</div>
+    </div><div class="field-hint">Auto = Diesel Rate × Diesel Procured (Ltr)</div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">20</span> Diesel Rate (₹/Liter)</div>
+      <input class="fi" id="dieselRate" type="number" value="" oninput="calcDiesel()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">Diesel Consumed Cost (₹)</div>
+      <div class="ac" id="dieselConsCost">4,91,720</div>
+    </div></div>
+
+    <div class="sub-label">Efficiency KPIs</div>
+    <div class="field-row kpi-row"><div class="field-grid">
+      <div class="field-label">DG1 Efficiency (KWH/Ltr)</div>
+      <div class="ac" id="k_dg1e">48.50</div>
+    </div></div>
+    <div class="field-row kpi-row"><div class="field-grid">
+      <div class="field-label">DG2 Efficiency (KWH/Ltr)</div>
+      <div class="ac" id="k_dg2e">0.01</div>
+    </div></div>
+    <div class="field-row kpi-row"><div class="field-grid">
+      <div class="field-label"><strong>Overall Efficiency (KWH/Ltr)</strong></div>
+      <div class="tc" id="k_oe">0.03</div>
+    </div></div>
+    <div class="field-row kpi-row"><div class="field-grid">
+      <div class="field-label">DG1 Diesel/Run Hr (Ltr/Hr)</div>
+      <div class="ac" id="k_dg1h">0.00</div>
+    </div></div>
+    <div class="field-row kpi-row"><div class="field-grid">
+      <div class="field-label">DG2 Diesel/Run Hr (Ltr/Hr)</div>
+      <div class="ac" id="k_dg2h">0.00</div>
+    </div></div>
+    <div class="field-row kpi-row"><div class="field-grid">
+      <div class="field-label"><strong>Overall Diesel/Run Hr (Ltr/Hr)</strong></div>
+      <div class="tc" id="k_oh">0.00</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== DG CAPACITY ========== -->
+<div class="section">
+  <div class="section-header sh-dgcap" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-car-battery"></i></div>
+    DG Capacity
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">21</span> DG1 Capacity (KVA)</div>
+      <input class="fi" id="dg1cap" type="number" value="" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">22</span> DG2 Capacity (KVA)</div>
+      <input class="fi dg2-in" id="dg2cap" type="number" value="" placeholder="0">
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== ROOFTOP SOLAR ========== -->
+<div class="section" id="sec-solar">
+  <div class="section-header sh-solar" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-solar-panel"></i></div>
+    Rooftop Solar Energy
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body" id="body-solar">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">23</span> Solar Reading — <span class="mStart">1 May</span></div>
+      <input class="fi solar-in" id="sol_p" type="number" value="" oninput="calcSolar()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">24</span> Solar Reading — <span class="mEnd">31 May</span></div>
+      <input class="fi solar-in" id="sol_c" type="number" value="" oninput="calcSolar()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">Solar Generation (KWH)</div>
+      <div class="ac" id="sol_cons">0</div>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">25</span> Solar Rate (₹/KWH)</div>
+      <input class="fi solar-in" id="sol_r" type="number" value="" oninput="calcSolar()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label">Solar Cost (₹)</div>
+      <div class="ac" id="sol_cost">0</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== ELECTRICITY ========== -->
+<div class="section">
+  <div class="section-header sh-elec" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-plug"></i></div>
+    Electricity Consumption
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="sub-label"><span class="htName1">HT Meter</span> Readings</div>
+    <div class="ht-na-note" id="htNaNote"><i class="fa-solid fa-ban"></i> HT metering applies only to NCT2 &amp; NZMN, so HT KWH / KVAH = <b>NA</b> for this site</div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">26</span> <span class="htName1">HT Meter</span> KWH — <span class="mStart">1 May</span></div>
+      <input class="fi ht-in" id="htKp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">27</span> <span class="htName1">HT Meter</span> KWH — <span class="mEnd">31 May</span></div>
+      <input class="fi ht-in" id="htKc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">28</span> <span class="htName1">HT Meter</span> KWH MF</div>
+      <input class="fi ht-in" id="htKm" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="htName1">HT Meter</span> KWH Consumption</div>
+      <div class="ac" id="htKc_v">0</div>
+    </div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">29</span> <span class="htName1">HT Meter</span> KVAH — <span class="mStart">1 May</span></div>
+      <input class="fi ht-in" id="htVp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">30</span> <span class="htName1">HT Meter</span> KVAH — <span class="mEnd">31 May</span></div>
+      <input class="fi ht-in" id="htVc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">31</span> <span class="htName1">HT Meter</span> KVAH MF</div>
+      <input class="fi ht-in" id="htVm" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row ht-row"><div class="field-grid">
+      <div class="field-label"><span class="htName1">HT Meter</span> KVAH Consumption</div>
+      <div class="ac" id="htVc_v">0</div>
+    </div></div>
+
+    <div class="sub-label ht2-row">HT Meter 2 Readings</div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">H1</span> HT Meter 2 KWH — <span class="mStart">1 May</span></div>
+      <input class="fi ht-in ht2-in" id="ht2Kp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">H2</span> HT Meter 2 KWH — <span class="mEnd">31 May</span></div>
+      <input class="fi ht-in ht2-in" id="ht2Kc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">H3</span> HT Meter 2 KWH MF</div>
+      <input class="fi ht-in ht2-in" id="ht2Km" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label">HT Meter 2 KWH Consumption</div>
+      <div class="ac" id="ht2Kc_v">0</div>
+    </div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">H4</span> HT Meter 2 KVAH — <span class="mStart">1 May</span></div>
+      <input class="fi ht-in ht2-in" id="ht2Vp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">H5</span> HT Meter 2 KVAH — <span class="mEnd">31 May</span></div>
+      <input class="fi ht-in ht2-in" id="ht2Vc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">H6</span> HT Meter 2 KVAH MF</div>
+      <input class="fi ht-in ht2-in" id="ht2Vm" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label">HT Meter 2 KVAH Consumption</div>
+      <div class="ac" id="ht2Vc_v">0</div>
+    </div></div>
+
+        
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><strong>Total HT KWH (Meter 1 + 2)</strong></div>
+      <div class="ac" id="htTotK">0</div>
+    </div></div>
+    <div class="field-row ht-row ht2-row"><div class="field-grid">
+      <div class="field-label"><strong>Total HT KVAH (Meter 1 + 2)</strong></div>
+      <div class="ac" id="htTotV">0</div>
+    </div></div>
+
+    <div class="sub-label"><span class="ltName1">LT Meter 1</span> Readings</div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">32</span> <span class="ltName1">LT Meter 1</span> KWH — <span class="mStart">1 May</span></div>
+      <input class="fi" id="ltKp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">33</span> <span class="ltName1">LT Meter 1</span> KWH — <span class="mEnd">31 May</span></div>
+      <input class="fi" id="ltKc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">34</span> <span class="ltName1">LT Meter 1</span> KWH MF</div>
+      <input class="fi" id="ltKm" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="ltName1">LT Meter 1</span> KWH Consumption</div>
+      <div class="ac" id="ltKc_v">0</div>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">35</span> <span class="ltName1">LT Meter 1</span> KVAH — <span class="mStart">1 May</span></div>
+      <input class="fi" id="ltVp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">36</span> <span class="ltName1">LT Meter 1</span> KVAH — <span class="mEnd">31 May</span></div>
+      <input class="fi" id="ltVc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">37</span> <span class="ltName1">LT Meter 1</span> KVAH MF</div>
+      <input class="fi" id="ltVm" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="ltName1">LT Meter 1</span> KVAH Consumption</div>
+      <div class="ac" id="ltVc_v">0</div>
+    </div></div>
+
+    <div class="sub-label lt2-row"><span class="ltName2">LT Meter 2</span> Readings</div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">L1</span> <span class="ltName2">LT Meter 2</span> KWH — <span class="mStart">1 May</span></div>
+      <input class="fi" id="lt2Kp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">L2</span> <span class="ltName2">LT Meter 2</span> KWH — <span class="mEnd">31 May</span></div>
+      <input class="fi" id="lt2Kc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">L3</span> <span class="ltName2">LT Meter 2</span> KWH MF</div>
+      <input class="fi" id="lt2Km" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="ltName2">LT Meter 2</span> KWH Consumption</div>
+      <div class="ac" id="lt2Kc_v">0</div>
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">L4</span> <span class="ltName2">LT Meter 2</span> KVAH — <span class="mStart">1 May</span></div>
+      <input class="fi" id="lt2Vp" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">L5</span> <span class="ltName2">LT Meter 2</span> KVAH — <span class="mEnd">31 May</span></div>
+      <input class="fi" id="lt2Vc" type="number" value="" oninput="calcElec()" placeholder="0">
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">L6</span> <span class="ltName2">LT Meter 2</span> KVAH MF</div>
+      <input class="fi" id="lt2Vm" type="number" value="" oninput="calcElec()" placeholder="MF">
+    </div><div class="field-hint mfHint">Site default MF</div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><span class="ltName2">LT Meter 2</span> KVAH Consumption</div>
+      <div class="ac" id="lt2Vc_v">0</div>
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><strong>Total LT KWH (Meter 1 + 2)</strong></div>
+      <div class="ac" id="ltTotK">0</div>
+    </div></div>
+    <div class="field-row lt2-row"><div class="field-grid">
+      <div class="field-label"><strong>Total LT KVAH (Meter 1 + 2)</strong></div>
+      <div class="ac" id="ltTotV">0</div>
+    </div></div>
+
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>⚡ Total KWH Consumption</strong></div>
+      <div class="tc" id="totKwh">0</div>
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>⚡ Total KVAH Consumption</strong></div>
+      <div class="tc" id="totKvah">0</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== ELECTRICAL PARAMETERS ========== -->
+<div class="section">
+  <div class="section-header sh-param" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-gauge-high"></i></div>
+    Electrical Parameters
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">38</span> Transformer Rating (KVA)</div>
+      <input class="fi" id="trafo" type="number" value="" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">39</span> Power Factor</div>
+      <input class="fi" id="pf" type="number" step="0.01" value="" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">40</span> Max Demand (KVA)</div>
+      <input class="fi" id="md" type="number" value="" placeholder="0">
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== RAW WATER ========== -->
+<div class="section">
+  <div class="section-header sh-water" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-droplet"></i></div>
+    Raw Water Consumption <span class="req-badge">Mandatory</span>
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">41</span> Water Meter — <span class="mStart">1 May</span><span class="req-star">*</span></div>
+      <input class="fi req" id="wtr_p" type="number" value="" oninput="calcWater()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">42</span> Water Meter — <span class="mEnd">31 May</span><span class="req-star">*</span></div>
+      <input class="fi req" id="wtr_c" type="number" value="" oninput="calcWater()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>💧 Water Consumption</strong></div>
+      <div class="tc" id="wtr_cons">28,18,000</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== HEADCOUNT ========== -->
+<div class="section">
+  <div class="section-header sh-hc" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-users"></i></div>
+    Headcount <span class="req-badge">Mandatory</span>
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">43</span> Housekeeping (HK)<span class="req-star">*</span></div>
+      <input class="fi req" id="hk" type="number" value="" oninput="calcHC()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">44</span> MST<span class="req-star">*</span></div>
+      <input class="fi req" id="mst" type="number" value="" oninput="calcHC()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">45</span> Supervisor<span class="req-star">*</span></div>
+      <input class="fi req" id="sup" type="number" value="" oninput="calcHC()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">46</span> FE / Plumber / Gardener<span class="req-star">*</span></div>
+      <input class="fi req" id="fe" type="number" value="" oninput="calcHC()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">47</span> Pantry Staff<span class="req-star">*</span></div>
+      <input class="fi req" id="pantry" type="number" value="" oninput="calcHC()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>👥 Total Headcount</strong></div>
+      <div class="tc" id="totHC">0</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== BUILDING OPS ========== -->
+<div class="section">
+  <div class="section-header sh-bldg" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-building"></i></div>
+    Building Operations <span class="req-badge">Mandatory</span>
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">48</span> Operating Hours (Monthly)<span class="req-star">*</span></div>
+      <input class="fi req" id="bldgHrs" type="number" value="" placeholder="0">
+    </div></div>
+  </div>
+</div>
+
+<!-- ========== DRINKING WATER ========== -->
+<div class="section">
+  <div class="section-header sh-drink" onclick="tog(this)">
+    <div class="sec-icon"><i class="fa-solid fa-bottle-water"></i></div>
+    Drinking Water <span class="req-badge">Mandatory</span>
+    <i class="fa-solid fa-chevron-down chevron"></i>
+  </div>
+  <div class="section-body">
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">49</span> Bottle Stock — Day 1 Last Month<span class="req-star">*</span></div>
+      <input class="fi req" id="dw_p" type="number" value="" oninput="calcDW()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">50</span> Bottle Stock — Day 1 This Month<span class="req-star">*</span></div>
+      <input class="fi req" id="dw_c" type="number" value="" oninput="calcDW()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><span class="field-num">51</span> Bottles Received in Month<span class="req-star">*</span></div>
+      <input class="fi req" id="dw_r" type="number" value="" oninput="calcDW()" placeholder="0">
+    </div></div>
+    <div class="field-row"><div class="field-grid">
+      <div class="field-label"><strong>🍶 Total Consumption (Bottles)</strong></div>
+      <div class="tc" id="totDW">0</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="val-panel" id="valPanel"></div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--yellow);border-color:var(--yellow-border);"></div> You fill this</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#eff6ff;border-color:#93c5fd;"></div> Auto-calculated</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#f0fdf4;border-color:#86efac;"></div> Total</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#fef2f2;border-color:#dc2626;"></div> Error / missing</div>
+  <div class="legend-item"><span class="req-star">*</span> Mandatory</div>
+</div>
+
+<!-- FAB Bottom Bar -->
+<div class="fab-bar">
+  <button class="btn btn-primary gate" onclick="extractCSV()"><i class="fa-solid fa-file-csv"></i> Extract CSV</button>
+  <button class="btn btn-save gate" onclick="saveData()"><i class="fa-solid fa-floppy-disk"></i> Save (Final)</button>
+  <button class="btn btn-danger" onclick="clearAll()"><i class="fa-solid fa-eraser"></i> Clear</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const V = id => { const e = $(id); if (!e || e.disabled) return 0; return parseFloat(e.value) || 0; };
+const fmt = n => n.toLocaleString('en-IN');
+const fmt2 = n => n.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+const sdiv = (a,b) => b===0?0:a/b;
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function showToast(msg) { const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), 2600); }
+function tog(hdr) { hdr.nextElementSibling.classList.toggle('hidden'); hdr.classList.toggle('collapsed'); }
+
+// ====== MEC MONTH: 1st to last day of the selected month ======
+function getMonthPair() {
+  const m = $('month').value, idx = months.indexOf(m);
+  const y = parseInt($('year').value, 10);
+  const lastDay = new Date(y, idx + 1, 0).getDate();
+  return { start: '1 ' + m, end: lastDay + ' ' + m, mecMonth: m, lastDay };
+}
+
+// ====== SITE RULES ======
+const SITE_MF = {
+  NCT2: { ht: 2,  lt: 2,  lt2: 1, ht2: 1 },
+  DLIH: { ht: 20, lt: 20, lt2: 20, ht2: 1 },
+  DELH: { ht: 20, lt: 20, lt2: 1, ht2: 1 },
+  FADA: { ht: 40, lt: 40, lt2: 1, ht2: 1 },
+  NZMN: { ht: 20, lt: 1,  lt2: 1, ht2: 20 },
+  NCTG: { ht: 1,  lt: 1,  lt2: 1, ht2: 1 }
+};
+const TWO_LT_SITES = ['DLIH'];
+const HT_SITES = ['NCT2', 'NZMN'];
+const isHT = () => HT_SITES.includes($('site').value);
+const isHT2 = () => $('site').value === 'NZMN';
+const isDG2 = () => $('site').value === 'NCT2';
+const isTwo = () => TWO_LT_SITES.includes($('site').value);
+
+function applySiteMF() {
+  const mf = SITE_MF[$('site').value] || { ht: 1, lt: 1, lt2: 1, ht2: 1 };
+  $('htKm').value = mf.ht;  $('htVm').value = mf.ht;
+  $('ltKm').value = mf.lt;  $('ltVm').value = mf.lt;
+  $('lt2Km').value = mf.lt2; $('lt2Vm').value = mf.lt2;
+  $('ht2Km').value = mf.ht2; $('ht2Vm').value = mf.ht2;
+}
+
+function siteLayout() {
+  const site = $('site').value, two = isTwo(), ht = isHT();
+  document.querySelectorAll('.lt2-row').forEach(r => r.style.display = two ? '' : 'none');
+  document.querySelectorAll('.ltName1').forEach(el => el.textContent = two ? 'LT Meter 1' : 'LT Meter');
+  document.querySelectorAll('.mfHint').forEach(el => el.textContent = site + ' default MF auto-filled (editable)');
+  document.querySelectorAll('.ht-in').forEach(i => {
+    i.disabled = !ht; i.classList.toggle('disabled', !ht);
+    if (!ht) { i.value = ''; i.placeholder = 'NA'; } else { i.placeholder = /m$/.test(i.id) ? 'MF' : '0'; }
+  });
+  if (!ht) document.querySelectorAll('.ht-row .mfHint').forEach(el => el.textContent = 'Not applicable for ' + site);
+  $('htNaNote').style.display = ht ? 'none' : '';
+  const ht2 = isHT2();
+  document.querySelectorAll('.ht2-row').forEach(r => r.style.display = ht2 ? '' : 'none');
+  document.querySelectorAll('.htName1').forEach(el => el.textContent = ht2 ? 'HT Meter 1' : 'HT Meter');
+  if (!ht2) document.querySelectorAll('.ht2-in').forEach(i => { i.disabled = true; i.value = ''; });
+  const dg2 = isDG2();
+  document.querySelectorAll('.dg2-in').forEach(i => {
+    i.disabled = !dg2; i.classList.toggle('disabled', !dg2);
+    if (!dg2) { i.value = ''; i.placeholder = 'NA'; } else { i.placeholder = '0'; }
+  });
+  $('dg2NaNote').style.display = dg2 ? 'none' : '';
+  const mt = $('meterType');
+  if (!ht) { mt.value = 'LT'; mt.disabled = true; } else { mt.disabled = false; }
+}
+
+function togSolar() {
+  const ok = $('solarAvail').value === 'Available';
+  document.querySelectorAll('.solar-in').forEach(i => { i.disabled = !ok; i.classList.toggle('disabled', !ok); i.placeholder = ok ? '0' : 'NA'; if (!ok) i.value = ''; });
+  calcSolar();
+}
+
+function onMonthChange() {
+  const { start, end, mecMonth } = getMonthPair();
+  document.querySelectorAll('.mStart').forEach(el => el.textContent = start);
+  document.querySelectorAll('.mEnd').forEach(el => el.textContent = end);
+  $('mecText').innerHTML = 'MEC <b>' + mecMonth + '</b> = readings from <b>' + start + '</b> to <b>' + end + '</b>';
+  updateMeta();
+}
+
+function updateMeta() {
+  const { start, end, mecMonth } = getMonthPair();
+  $('metaSite').textContent = '📍 ' + $('site').value;
+  $('metaMonth').textContent = '📅 ' + mecMonth + ' ' + $('year').value;
+  $('metaPeriod').textContent = '📆 ' + start + ' → ' + end;
+  $('metaRegion').textContent = '🏢 ' + $('region').value;
+}
+
+// ====== CALCULATIONS ======
+function calcDG() {
+  const d1k = V('dg1kwh_curr')-V('dg1kwh_prev'), d2k = V('dg2kwh_curr')-V('dg2kwh_prev');
+  const d1h = V('dg1hr_curr')-V('dg1hr_prev'), d2h = V('dg2hr_curr')-V('dg2hr_prev');
+  $('dg1kwh_c').textContent = fmt(d1k); $('dg2kwh_c').textContent = isDG2() ? fmt(d2k) : 'NA'; $('totDGkwh').textContent = fmt(d1k+d2k);
+  $('dg1hr_c').textContent = fmt(d1h); $('dg2hr_c').textContent = isDG2() ? fmt(d2h) : 'NA'; $('totDGhr').textContent = fmt(d1h+d2h);
+  window._dg = { d1k, d2k, totK:d1k+d2k, d1h, d2h, totH:d1h+d2h };
+  calcDiesel();
+}
+function calcDiesel() {
+  const c1 = V('dg1t_p')+V('dg1t_a')-V('dg1t_c'), c2 = V('dg2t_p')+V('dg2t_a')-V('dg2t_c'), ct = V('dt_p')+V('dt_a')-V('dt_c');
+  const total = c1 + c2;
+  $('dg1t_cons').textContent = fmt(c1); $('dg2t_cons').textContent = isDG2() ? fmt(c2) : 'NA'; $('dt_cons').textContent = fmt(ct);
+  $('totDiesel').textContent = fmt(total);
+  $('dieselConsCost').textContent = fmt(V('dieselRate') * total);
+  $('dieselCost').textContent = fmt(V('dieselRate') * V('dieselProcured'));
+  const dg = window._dg || {d1k:0,d2k:0,totK:0,d1h:0,d2h:0,totH:0};
+  $('k_dg1e').textContent = fmt2(sdiv(dg.d1k,c1)); $('k_dg2e').textContent = isDG2() ? fmt2(sdiv(dg.d2k,c2)) : 'NA'; $('k_oe').textContent = fmt2(sdiv(dg.totK,total));
+  $('k_dg1h').textContent = fmt2(sdiv(c1,dg.d1h)); $('k_dg2h').textContent = isDG2() ? fmt2(sdiv(c2,dg.d2h)) : 'NA'; $('k_oh').textContent = fmt2(sdiv(total,dg.totH));
+}
+function calcSolar() {
+  const ok = $('solarAvail').value === 'Available';
+  const c = V('sol_c')-V('sol_p');
+  $('sol_cons').textContent = ok ? fmt(c) : 'NA';
+  $('sol_cost').textContent = ok ? fmt(c*V('sol_r')) : 'NA';
+}
+function elecVals() {
+  const two = isTwo(), ht = isHT();
+  const ht2 = isHT2();
+  const h1k = ht ? (V('htKc')-V('htKp'))*V('htKm') : 0, h1v = ht ? (V('htVc')-V('htVp'))*V('htVm') : 0;
+  const h2k = ht2 ? (V('ht2Kc')-V('ht2Kp'))*V('ht2Km') : 0, h2v = ht2 ? (V('ht2Vc')-V('ht2Vp'))*V('ht2Vm') : 0;
+  const hk = h1k + h2k, hv = h1v + h2v;
+  const lk = (V('ltKc')-V('ltKp'))*V('ltKm'), lv = (V('ltVc')-V('ltVp'))*V('ltVm');
+  const l2k = two ? (V('lt2Kc')-V('lt2Kp'))*V('lt2Km') : 0, l2v = two ? (V('lt2Vc')-V('lt2Vp'))*V('lt2Vm') : 0;
+  const ltK = lk + l2k, ltV = lv + l2v;
+  const billHT = ht && $('meterType').value === 'HT';
+  return { two, ht, ht2, h1k, h1v, h2k, h2v, hk, hv, lk, lv, l2k, l2v, ltK, ltV, totK: billHT?hk:ltK, totV: billHT?hv:ltV };
+}
+function calcElec() {
+  const e = elecVals();
+  $('htKc_v').textContent = e.ht ? fmt(e.h1k) : 'NA'; $('htVc_v').textContent = e.ht ? fmt(e.h1v) : 'NA';
+  $('ht2Kc_v').textContent = fmt(e.h2k); $('ht2Vc_v').textContent = fmt(e.h2v);
+  $('htTotK').textContent = fmt(e.hk); $('htTotV').textContent = fmt(e.hv);
+  $('ltKc_v').textContent = fmt(e.lk); $('ltVc_v').textContent = fmt(e.lv);
+  $('lt2Kc_v').textContent = fmt(e.l2k); $('lt2Vc_v').textContent = fmt(e.l2v);
+  $('ltTotK').textContent = fmt(e.ltK); $('ltTotV').textContent = fmt(e.ltV);
+  $('totKwh').textContent = fmt(e.totK); $('totKvah').textContent = fmt(e.totV);
+}
+function calcWater() { $('wtr_cons').textContent = fmt(V('wtr_c')-V('wtr_p')); }
+function calcHC() { $('totHC').textContent = fmt(V('hk')+V('mst')+V('sup')+V('fe')+V('pantry')); }
+function calcDW() { $('totDW').textContent = fmt(V('dw_p')+V('dw_r')-V('dw_c')); }
+function recalcAll() { calcDG(); calcSolar(); calcElec(); calcWater(); calcHC(); calcDW(); }
+
+// ====== VALIDATION ======
+const dif = (a,b) => () => V(b)-V(a);
+const tank = (p,a,c) => () => V(p)+V(a)-V(c);
+const mfd = (a,b,m) => () => (V(b)-V(a))*V(m);
+const htN = () => isHT2() ? 'HT Meter 1' : 'HT';
+const ltN = () => isTwo() ? 'LT Meter 1' : 'LT Meter';
+const solarOn = () => $('solarAvail').value === 'Available';
+const NEG_CHECKS = [
+  { out:'dg1kwh_c', label:'DG1 KWH consumption', ins:['dg1kwh_prev','dg1kwh_curr'], val:dif('dg1kwh_prev','dg1kwh_curr') },
+  { out:'dg2kwh_c', label:'DG2 KWH consumption', ins:['dg2kwh_prev','dg2kwh_curr'], val:dif('dg2kwh_prev','dg2kwh_curr'), when:isDG2 },
+  { out:'dg1hr_c', label:'DG1 run hours', ins:['dg1hr_prev','dg1hr_curr'], val:dif('dg1hr_prev','dg1hr_curr') },
+  { out:'dg2hr_c', label:'DG2 run hours', ins:['dg2hr_prev','dg2hr_curr'], val:dif('dg2hr_prev','dg2hr_curr'), when:isDG2 },
+  { out:'dg1t_cons', label:'DG1 diesel consumed', ins:['dg1t_p','dg1t_a','dg1t_c'], val:tank('dg1t_p','dg1t_a','dg1t_c') },
+  { out:'dg2t_cons', label:'DG2 diesel consumed', ins:['dg2t_p','dg2t_a','dg2t_c'], val:tank('dg2t_p','dg2t_a','dg2t_c'), when:isDG2 },
+  { out:'dt_cons', label:'Day tank diesel consumed', ins:['dt_p','dt_a','dt_c'], val:tank('dt_p','dt_a','dt_c') },
+  { out:'sol_cons', label:'Solar generation', ins:['sol_p','sol_c'], val:dif('sol_p','sol_c'), when:solarOn },
+  { out:'htKc_v', label:()=>htN()+' KWH consumption', ins:['htKp','htKc'], val:mfd('htKp','htKc','htKm'), when:isHT },
+  { out:'htVc_v', label:()=>htN()+' KVAH consumption', ins:['htVp','htVc'], val:mfd('htVp','htVc','htVm'), when:isHT },
+  { out:'ht2Kc_v', label:'HT Meter 2 KWH consumption', ins:['ht2Kp','ht2Kc'], val:mfd('ht2Kp','ht2Kc','ht2Km'), when:isHT2 },
+  { out:'ht2Vc_v', label:'HT Meter 2 KVAH consumption', ins:['ht2Vp','ht2Vc'], val:mfd('ht2Vp','ht2Vc','ht2Vm'), when:isHT2 },
+  { out:'ltKc_v', label:()=>ltN()+' KWH consumption', ins:['ltKp','ltKc'], val:mfd('ltKp','ltKc','ltKm') },
+  { out:'ltVc_v', label:()=>ltN()+' KVAH consumption', ins:['ltVp','ltVc'], val:mfd('ltVp','ltVc','ltVm') },
+  { out:'lt2Kc_v', label:'LT Meter 2 KWH consumption', ins:['lt2Kp','lt2Kc'], val:mfd('lt2Kp','lt2Kc','lt2Km'), when:isTwo },
+  { out:'lt2Vc_v', label:'LT Meter 2 KVAH consumption', ins:['lt2Vp','lt2Vc'], val:mfd('lt2Vp','lt2Vc','lt2Vm'), when:isTwo },
+  { out:'wtr_cons', label:'Raw water consumption', ins:['wtr_p','wtr_c'], val:dif('wtr_p','wtr_c') },
+  { out:'totDW', label:'Drinking water consumption', ins:['dw_p','dw_r','dw_c'], val:tank('dw_p','dw_r','dw_c') }
+];
+let showReq = false;
+
+function fieldLabel(id) {
+  const e = $(id), g = e && e.closest('.field-grid');
+  if (!g) return id;
+  let t = '';
+  g.querySelector('.field-label').childNodes.forEach(n => {
+    if (n.nodeType === 1 && (n.classList.contains('field-num') || n.classList.contains('req-star'))) return;
+    t += n.textContent;
+  });
+  return t.replace(/\s+/g, ' ').trim();
+}
+
+function validate() {
+  document.querySelectorAll('.neg').forEach(x => x.classList.remove('neg'));
+  document.querySelectorAll('input.fi.err, input.fi.missing').forEach(x => x.classList.remove('err', 'missing'));
+  const neg = [], req = [];
+  NEG_CHECKS.forEach(c => {
+    if (c.when && !c.when()) return;
+    const v = c.val();
+    if (v < 0) {
+      $(c.out).classList.add('neg');
+      c.ins.forEach(i => $(i).classList.add('err'));
+      const lbl = typeof c.label === 'function' ? c.label() : c.label;
+      neg.push({ id: c.ins[0], msg: '<b>' + lbl + '</b> is negative (' + fmt(v) + '). Correct: ' + c.ins.map(fieldLabel).join(' / ') });
+    }
+  });
+  const mfs = ['ltKm','ltVm'].concat(isTwo() ? ['lt2Km','lt2Vm'] : []).concat(isHT() ? ['htKm','htVm'] : []).concat(isHT2() ? ['ht2Km','ht2Vm'] : []);
+  mfs.forEach(id => { if (V(id) <= 0) { $(id).classList.add('err'); neg.push({ id, msg: '<b>' + fieldLabel(id) + '</b> must be greater than 0' }); } });
+  document.querySelectorAll('input.req').forEach(e => {
+    if (e.value.trim() === '') { if (showReq) e.classList.add('missing'); req.push({ id: e.id, msg: fieldLabel(e.id) }); }
+  });
+
+  const total = neg.length + req.length, p = $('valPanel');
+  if (!total) {
+    p.className = 'val-panel ok';
+    p.innerHTML = '<i class="fa-solid fa-circle-check"></i> All checks passed. Ready to Save (Final) and Extract CSV.';
+  } else {
+    let h = '<div class="vp-title"><i class="fa-solid fa-triangle-exclamation"></i> ' + total + ' issue(s): fix before Save / Extract</div>';
+    if (neg.length) h += '<div class="vp-sub">Negative / invalid values</div><ul>' + neg.map(i => '<li onclick="focusField(\'' + i.id + '\')">' + i.msg + '</li>').join('') + '</ul>';
+    if (req.length) h += '<div class="vp-sub">Mandatory fields pending (' + req.length + ')</div><ul>' + req.map(i => '<li onclick="focusField(\'' + i.id + '\')">' + i.msg + '</li>').join('') + '</ul>';
+    p.className = 'val-panel bad'; p.innerHTML = h;
+  }
+  $('metaStatus').textContent = total ? ('⚠️ ' + total + ' issue(s)') : '✅ Ready';
+  document.querySelectorAll('.gate').forEach(b => b.classList.toggle('blocked', total > 0));
+  return neg.concat(req);
+}
+
+function focusField(id) {
+  const e = $(id); if (!e) return;
+  const body = e.closest('.section-body');
+  if (body && body.classList.contains('hidden')) { body.classList.remove('hidden'); body.previousElementSibling.classList.remove('collapsed'); }
+  e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => e.focus(), 350);
+}
+
+// ====== AUTO-SAVE (one draft per site + month + year) ======
+// Silent storage: uses localStorage on a real browser; falls back to sessionStorage / memory
+// (e.g. inside sandboxed previews) without ever showing an error.
+const STORE = (() => {
+  const mem = {};
+  const test = st => { try { const k = '__t'; st.setItem(k, '1'); st.removeItem(k); return st; } catch (e) { return null; } };
+  let st = null;
+  try { st = test(window.localStorage); } catch (e) {}
+  if (!st) { try { st = test(window.sessionStorage); } catch (e) {} }
+  return {
+    get: k => { try { if (st) return st.getItem(k); } catch (e) {} return k in mem ? mem[k] : null; },
+    set: (k, v) => { mem[k] = v; try { if (st) st.setItem(k, v); } catch (e) {} },
+    del: k => { delete mem[k]; try { if (st) st.removeItem(k); } catch (e) {} }
+  };
+})();
+const KEY_PREFIX = 'utilRpt_v2_', LAST_KEY = 'utilRpt_v2_last';
+const PERIOD_IDS = ['year', 'month', 'site'];
+const dataIds = () => [...document.querySelectorAll('input.fi, select.fs')].map(e => e.id).filter(id => id && !PERIOD_IDS.includes(id));
+const draftKey = () => KEY_PREFIX + $('site').value + '_' + $('month').value + '_' + $('year').value;
+let currentKey = null, dirty = false, saveTimer = null, rec = null;
+
+function readForm() { const d = {}; dataIds().forEach(id => d[id] = $(id).value); return d; }
+function persist(key) {
+  if (!key) return;
+  rec = rec || {};
+  rec.data = readForm(); rec.draftAt = new Date().toISOString();
+  STORE.set(key, JSON.stringify(rec));
+  dirty = false; updateSaveInfo();
+}
+function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => persist(currentKey), 300); }
+function flush() { try { if (dirty) { clearTimeout(saveTimer); persist(currentKey); } } catch (e) {} }
+function onEdit() { dirty = true; if (rec && rec.submittedAt) rec.submittedAt = null; recalcAll(); validate(); scheduleSave(); }
+
+function loadPeriod() {
+  currentKey = draftKey(); rec = null; showReq = false; dirty = false;
+  document.querySelectorAll('input.fi').forEach(i => i.value = '');   // fresh: every reading starts at 0
+  applySiteMF();
+  try {
+    const raw = STORE.get(currentKey);
+    if (raw) { rec = JSON.parse(raw); Object.entries(rec.data || {}).forEach(([id, v]) => { const e = $(id); if (e) e.value = v; }); }
+  } catch (e) { rec = null; }
+  STORE.set(LAST_KEY, JSON.stringify({ year: $('year').value, month: $('month').value, site: $('site').value }));
+  siteLayout(); togSolar(); onMonthChange(); recalcAll(); validate(); updateSaveInfo();
+}
+function onPeriodChange() {
+  flush(); loadPeriod();
+
+}
+
+function stamp(iso) {
+  const d = new Date(iso), pad = n => String(n).padStart(2, '0');
+  return d.getDate() + ' ' + months[d.getMonth()].substring(0, 3) + ' ' + d.getFullYear() + ' at ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function updateSaveInfo() {
+  const dot = $('saveDot'), txt = $('saveText');
+  if (rec && rec.submittedAt) { dot.className = 'save-dot saved'; txt.textContent = 'Final saved: ' + stamp(rec.submittedAt); }
+  else { dot.className = 'save-dot unsaved'; txt.textContent = 'Not final yet'; }
+}
+
+function gate(action) {
+  showReq = true;
+  const iss = validate();
+  if (iss.length) { showToast('❌ ' + action + ' blocked: fix ' + iss.length + ' issue(s)'); focusField(iss[0].id); return false; }
+  return true;
+}
+function saveData() {
+  if (!gate('Save')) return;
+  rec = rec || {}; rec.submittedAt = new Date().toISOString();
+  persist(currentKey); showToast('💾 Report saved (final)');
+}
+function clearAll() {
+  if (!confirm('Clear ALL readings for ' + $('site').value + ' · ' + $('month').value + ' ' + $('year').value + '? The saved draft for this site/month will be deleted.')) return;
+  clearTimeout(saveTimer);
+  STORE.del(currentKey);
+  loadPeriod(); showToast('🧹 Cleared: fresh readings');
+}
+
+// ====== CSV EXTRACT ======
+function extractCSV() {
+  if (!gate('Extract')) return;
+  const { start, end, mecMonth } = getMonthPair();
+  const y = $('year').value, e = elecVals();
+  const na = x => e.ht ? x : 'NA';
+  const sol = x => solarOn() ? x : 'NA';
+  const d2 = x => isDG2() ? x : 'NA';
+  const L1 = ltN(), H1 = htN();
+  const d1k=V('dg1kwh_curr')-V('dg1kwh_prev'), d2k=V('dg2kwh_curr')-V('dg2kwh_prev');
+  const d1h=V('dg1hr_curr')-V('dg1hr_prev'), d2h=V('dg2hr_curr')-V('dg2hr_prev');
+  const c1=V('dg1t_p')+V('dg1t_a')-V('dg1t_c'), c2=V('dg2t_p')+V('dg2t_a')-V('dg2t_c'), ct=V('dt_p')+V('dt_a')-V('dt_c');
+  const totDiesel=c1+c2, solC=V('sol_c')-V('sol_p');
+  const rows = [
+    ['Section','Field','Value'],
+    ['General','Year',y],['General','MEC Month',mecMonth],['General','Reading Period',start+' '+y+' to '+end+' '+y],
+    ['General','Region',$('region').value],['General','Site',$('site').value],['General','Supply Type',$('supplyType').value],
+    ['General','Sanctioned Load (KVA)',V('sanctionedLoad')],['General','Billing Meter Type',$('meterType').value],
+    ['General','Solar Available',$('solarAvail').value],
+    ['DG Readings','DG1 KWH '+start,V('dg1kwh_prev')],['DG Readings','DG1 KWH '+end,V('dg1kwh_curr')],['DG Readings','DG1 KWH Consumption',d1k],
+    ['DG Readings','DG2 KWH '+start,d2(V('dg2kwh_prev'))],['DG Readings','DG2 KWH '+end,d2(V('dg2kwh_curr'))],['DG Readings','DG2 KWH Consumption',d2(d2k)],
+    ['DG Readings','Total DG KWH',d1k+d2k],
+    ['DG Run Hours','DG1 Run Hrs '+start,V('dg1hr_prev')],['DG Run Hours','DG1 Run Hrs '+end,V('dg1hr_curr')],['DG Run Hours','DG1 Run Hours',d1h],
+    ['DG Run Hours','DG2 Run Hrs '+start,d2(V('dg2hr_prev'))],['DG Run Hours','DG2 Run Hrs '+end,d2(V('dg2hr_curr'))],['DG Run Hours','DG2 Run Hours',d2(d2h)],
+    ['DG Run Hours','Total DG Run Hours',d1h+d2h],
+    ['Diesel','Diesel Procured (Ltr)',V('dieselProcured')],
+    ['Diesel','DG1 Tank '+start+' (Ltr)',V('dg1t_p')],['Diesel','Diesel Added DG1 (Ltr)',V('dg1t_a')],['Diesel','DG1 Tank '+end+' (Ltr)',V('dg1t_c')],['Diesel','DG1 Diesel Consumed',c1],
+    ['Diesel','DG2 Tank '+start+' (Ltr)',d2(V('dg2t_p'))],['Diesel','Diesel Added DG2 (Ltr)',d2(V('dg2t_a'))],['Diesel','DG2 Tank '+end+' (Ltr)',d2(V('dg2t_c'))],['Diesel','DG2 Diesel Consumed',d2(c2)],
+    ['Diesel','Day Tank '+start+' (Ltr)',V('dt_p')],['Diesel','Diesel Added Day Tank (Ltr)',V('dt_a')],['Diesel','Day Tank '+end+' (Ltr)',V('dt_c')],['Diesel','Day Tank Diesel Consumed',ct],
+    ['Diesel','Total Diesel Consumed (DG1+DG2)',totDiesel],
+    ['Diesel','Diesel Procured Cost (Rs) [Rate x Procured]',V('dieselRate')*V('dieselProcured')],['Diesel','Diesel Rate (Rs/Ltr)',V('dieselRate')],['Diesel','Diesel Consumed Cost (Rs)',V('dieselRate')*totDiesel],
+    ['Diesel KPI','DG1 Efficiency (KWH/Ltr)',sdiv(d1k,c1).toFixed(2)],['Diesel KPI','DG2 Efficiency (KWH/Ltr)',d2(sdiv(d2k,c2).toFixed(2))],
+    ['Diesel KPI','Overall Efficiency (KWH/Ltr)',sdiv(d1k+d2k,totDiesel).toFixed(2)],
+    ['Diesel KPI','DG1 Diesel/Run Hr (Ltr/Hr)',sdiv(c1,d1h).toFixed(2)],['Diesel KPI','DG2 Diesel/Run Hr (Ltr/Hr)',d2(sdiv(c2,d2h).toFixed(2))],
+    ['Diesel KPI','Overall Diesel/Run Hr (Ltr/Hr)',sdiv(totDiesel,d1h+d2h).toFixed(2)],
+    ['DG Capacity','DG1 (KVA)',V('dg1cap')],['DG Capacity','DG2 (KVA)',d2(V('dg2cap'))],
+    ['Solar','Solar '+start,sol(V('sol_p'))],['Solar','Solar '+end,sol(V('sol_c'))],['Solar','Solar Generation (KWH)',sol(solC)],
+    ['Solar','Solar Rate (Rs/KWH)',sol(V('sol_r'))],['Solar','Solar Cost (Rs)',sol(solC*V('sol_r'))],
+    ['Electricity',H1+' KWH '+start,na(V('htKp'))],['Electricity',H1+' KWH '+end,na(V('htKc'))],['Electricity',H1+' KWH MF',na(V('htKm'))],['Electricity',H1+' KWH Consumption',na(e.h1k)],
+    ['Electricity',H1+' KVAH '+start,na(V('htVp'))],['Electricity',H1+' KVAH '+end,na(V('htVc'))],['Electricity',H1+' KVAH MF',na(V('htVm'))],['Electricity',H1+' KVAH Consumption',na(e.h1v)],
+    ...(e.ht2 ? [
+      ['Electricity','HT Meter 2 KWH '+start,V('ht2Kp')],['Electricity','HT Meter 2 KWH '+end,V('ht2Kc')],['Electricity','HT Meter 2 KWH MF',V('ht2Km')],['Electricity','HT Meter 2 KWH Consumption',e.h2k],
+      ['Electricity','HT Meter 2 KVAH '+start,V('ht2Vp')],['Electricity','HT Meter 2 KVAH '+end,V('ht2Vc')],['Electricity','HT Meter 2 KVAH MF',V('ht2Vm')],['Electricity','HT Meter 2 KVAH Consumption',e.h2v],
+      ['Electricity','Total HT KWH (Meter 1+2)',e.hk],['Electricity','Total HT KVAH (Meter 1+2)',e.hv]
+    ] : []),
+    ['Electricity',L1+' KWH '+start,V('ltKp')],['Electricity',L1+' KWH '+end,V('ltKc')],['Electricity',L1+' KWH MF',V('ltKm')],['Electricity',L1+' KWH Consumption',e.lk],
+    ['Electricity',L1+' KVAH '+start,V('ltVp')],['Electricity',L1+' KVAH '+end,V('ltVc')],['Electricity',L1+' KVAH MF',V('ltVm')],['Electricity',L1+' KVAH Consumption',e.lv],
+    ...(e.two ? [
+      ['Electricity','LT Meter 2 KWH '+start,V('lt2Kp')],['Electricity','LT Meter 2 KWH '+end,V('lt2Kc')],['Electricity','LT Meter 2 KWH MF',V('lt2Km')],['Electricity','LT Meter 2 KWH Consumption',e.l2k],
+      ['Electricity','LT Meter 2 KVAH '+start,V('lt2Vp')],['Electricity','LT Meter 2 KVAH '+end,V('lt2Vc')],['Electricity','LT Meter 2 KVAH MF',V('lt2Vm')],['Electricity','LT Meter 2 KVAH Consumption',e.l2v],
+      ['Electricity','Total LT KWH (Meter 1+2)',e.ltK],['Electricity','Total LT KVAH (Meter 1+2)',e.ltV]
+    ] : []),
+    ['Electricity','Total KWH (Billing Meter: '+$('meterType').value+')',e.totK],
+    ['Electricity','Total KVAH (Billing Meter: '+$('meterType').value+')',e.totV],
+    ['Electrical','Transformer (KVA)',V('trafo')],['Electrical','Power Factor',V('pf')],['Electrical','Max Demand (KVA)',V('md')],
+    ['Water','Water Meter '+start,V('wtr_p')],['Water','Water Meter '+end,V('wtr_c')],['Water','Raw Water Consumption',V('wtr_c')-V('wtr_p')],
+    ['Headcount','HK',V('hk')],['Headcount','MST',V('mst')],['Headcount','Supervisor',V('sup')],
+    ['Headcount','FE/Plumber/Gardener',V('fe')],['Headcount','Pantry',V('pantry')],
+    ['Headcount','Total',V('hk')+V('mst')+V('sup')+V('fe')+V('pantry')],
+    ['Building','Operating Hours',V('bldgHrs')],
+    ['Drinking Water','Stock Day1 Last Month',V('dw_p')],['Drinking Water','Stock Day1 This Month',V('dw_c')],
+    ['Drinking Water','Bottles Received',V('dw_r')],['Drinking Water','Total Consumption',V('dw_p')+V('dw_r')-V('dw_c')]
+  ];
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const fname = 'Utility_Report_' + $('site').value + '_' + mecMonth + '_' + y + '.csv';
+  deliverCSV(csv, fname);
+}
+
+// ====== MOBILE-SAFE CSV DELIVERY ======
+// 1) Mobile: native Share sheet (save to Files / Drive / WhatsApp / Email)
+// 2) Otherwise: normal download (link attached to page, URL kept alive)
+// 3) Last resort: popup with Copy / Open options (for in-app viewers that block downloads)
+const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+async function deliverCSV(csv, fname) {
+  const data = '\uFEFF' + csv;
+  window._lastCSV = { csv: data, fname };
+  if (isMobile() && navigator.canShare && window.File) {
+    try {
+      const file = new File([data], fname, { type: 'text/csv' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: fname });
+        showToast('📤 CSV ready: ' + fname);
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;   // user closed the share sheet
+    }
+  }
+  try {
+    const blob = new Blob([data], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+    showToast('📥 CSV downloaded: ' + fname);
+    if (isMobile()) setTimeout(() => showCsvModal(true), 1500);
+  } catch (e) {
+    showCsvModal(false);
+  }
+}
+function showCsvModal(soft) {
+  const m = $('csvModal'), d = window._lastCSV; if (!m || !d) return;
+  $('csvName').textContent = d.fname;
+  $('csvMsg').textContent = soft ? "Didn't see the download? Use one of these options:" : 'Your browser blocked the download. Use one of these options:';
+  $('csvText').value = d.csv.replace(/^\uFEFF/, '');
+  m.classList.add('show');
+}
+function closeCsvModal() { $('csvModal').classList.remove('show'); }
+async function copyCSV() {
+  const t = $('csvText'), v = t.value;
+  try { await navigator.clipboard.writeText(v); showToast('📋 CSV copied. Paste into Excel / Sheets / email'); return; } catch (e) {}
+  t.focus(); t.select(); t.setSelectionRange(0, v.length);
+  try { document.execCommand('copy'); showToast('📋 CSV copied'); } catch (e) { showToast('Select the text and copy manually'); }
+}
+function openCSV() {
+  const d = window._lastCSV; if (!d) return;
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(d.csv);
+  a.download = d.fname; a.target = '_blank'; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); setTimeout(() => document.body.removeChild(a), 1000);
+}
+async function shareCSVText() {
+  const d = window._lastCSV; if (!d || !navigator.share) { showToast('Sharing not supported in this browser'); return; }
+  try { await navigator.share({ title: d.fname, text: d.csv.replace(/^\uFEFF/, '') }); } catch (e) {}
+}
+
+// ====== LISTENERS & INIT ======
+document.addEventListener('input', ev => { if (ev.target.matches && ev.target.matches('input.fi')) onEdit(); });
+document.addEventListener('change', ev => { if (ev.target.matches && ev.target.matches('select.fs') && !PERIOD_IDS.includes(ev.target.id)) onEdit(); });
+window.addEventListener('beforeunload', flush);
+window.addEventListener('pagehide', flush);
+window.addEventListener('blur', flush);
+document.addEventListener('focusout', ev => { if (ev.target.matches && ev.target.matches('input.fi')) flush(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+
+(function init() {
+  try {
+    const last = JSON.parse(STORE.get(LAST_KEY) || 'null');
+    if (last) { PERIOD_IDS.forEach(k => { if (last[k]) $(k).value = last[k]; }); }
+    else {
+      const now = new Date(), yy = String(now.getFullYear());
+      $('month').value = months[now.getMonth()];
+      if ([...$('year').options].some(o => o.value === yy)) $('year').value = yy;
+    }
+  } catch (e) {}
+  loadPeriod();
+})();
+</script>
+
+</body></html>
